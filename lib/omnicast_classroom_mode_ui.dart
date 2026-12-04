@@ -32,7 +32,7 @@ class _OmniCastClassroomScreenState extends State<OmniCastClassroomScreen> {
 
   final List<Map<String, dynamic>> _classroomChat = [
     {
-      'author': 'Prof. Keith',
+      'author': 'Host',
       'role': 'Educator',
       'message': 'Welcome to P2P Systems 101. Today we cover Negentropy set reconciliation.',
       'timestamp': '10:00 AM'
@@ -63,7 +63,7 @@ class _OmniCastClassroomScreenState extends State<OmniCastClassroomScreen> {
     if (_chatController.text.trim().isEmpty) return;
     setState(() {
       _classroomChat.add({
-        'author': widget.userRole == 'educator' ? 'Prof. Keith' : 'Student (You)',
+        'author': widget.userRole == 'educator' ? 'Host' : 'Student (You)',
         'role': widget.userRole == 'educator' ? 'Educator' : 'Student',
         'message': _chatController.text.trim(),
         'timestamp': 'Just now',
@@ -143,13 +143,13 @@ class _OmniCastClassroomScreenState extends State<OmniCastClassroomScreen> {
                           const SizedBox(height: 12),
                           Text(
                             _isScreenSharing
-                                ? 'Educator Screen Stream (WebRTC 1080p)'
-                                : 'Stage Video Stream (Prof. Keith)',
+                                ? 'Educator screen share (Preview)'
+                                : 'Stage video (Preview)',
                             style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 6),
                           const Text(
-                            'P2P Loopback IPC :5000 | E2E Ed25519 Verified',
+                            'Preview',
                             style: TextStyle(color: Colors.white38, fontSize: 12),
                           ),
                         ],
@@ -394,7 +394,7 @@ class _OmniCastClassroomScreenState extends State<OmniCastClassroomScreen> {
             SizedBox(height: 12),
             ListTile(
               leading: Icon(Icons.school, color: Colors.tealAccent),
-              title: Text('Prof. Keith (Educator Host)', style: TextStyle(color: Colors.white)),
+              title: Text('Host (Educator)', style: TextStyle(color: Colors.white)),
               subtitle: Text('Direct Hub Node :5000', style: TextStyle(color: Colors.white54, fontSize: 11)),
             ),
             ListTile(
