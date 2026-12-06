@@ -3,7 +3,7 @@
 // Serverless P2P Classroom Session with Stage Controls, Raise Hand Queue, and Local Signaling
 
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class OmniCastClassroomScreen extends StatefulWidget {
   final String classRoomId;
