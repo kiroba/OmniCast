@@ -20,6 +20,9 @@ void main() {
   // Identity seed in Keystore-encrypted storage (migrates the old SQLite
   // seed on first read). Must be set before the identity is first loaded.
   StargateIdentity.seedStore = OmniCastSeedStore();
+  // Omni-Core-UI v0.3.0: storage is no longer implicit — point omni_core at
+  // the same SQLite identity/event log the old package used.
+  useSqliteCoreStorage();
   // Updates: ask the Omni Node on this phone first, with its token from Settings.
   OmniOta.localTokenProvider = CastHub.localNodeToken;
   runApp(const OmniCastApp());
